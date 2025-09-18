@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Undangan Pernikahan Fiki & Tia</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* ========================================================= */
+        /* CSS Umum - Gaya Dasar untuk Semua Ukuran Layar */
+        /* ========================================================= */
+        body {
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+            background-image: url('flower-background.png');
+            background-size: cover;
+            background-attachment: fixed;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%; /* Menggunakan lebar persentase untuk responsivitas */
+            margin: 30px auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .container::before,
+        .container::after {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background-image: url('flower-ornament.png');
+            background-size: contain;
+            background-repeat: no-repeat;
+            opacity: 0.7;
+            z-index: 1;
+        }
+
+        .container::before {
+            top: -50px;
+            left: -50px;
+            transform: rotate(-15deg);
+        }
+
+        .container::after {
+            bottom: -50px;
+            right: -50px;
+            transform: rotate(15deg);
+        }
+
+        .header {
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .header .greeting {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            color: #a0522d;
+            margin-bottom: 10px;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3em;
+            color: #5d4037;
+            margin: 0;
+            line-height: 1.2;
+        }
+
+        .header .date-header {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5em;
+            color: #8b4513;
+            margin-top: 15px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+            padding: 20px 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .section h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2em;
+            color: #5d4037;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 2px;
+            background-color: #a0522d;
+            margin: 15px auto 0;
+        }
+
+        .section p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 15px;
+        }
+
+        .details .names h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5em;
+            color: #a0522d;
+            margin-bottom: 5px;
+        }
+
+        .details .names p {
+            font-size: 1em;
+            color: #777;
+            margin-bottom: 10px;
+        }
+
+        .details .names span {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: #8b4513;
+            margin: 15px 0;
+        }
+
+        .event-info .info-card {
+            background-color: #fffaf0;
+            border: 1px solid #e0e0e0;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            margin: 0 auto;
+            max-width: 500px;
+        }
+
+        .event-info .info-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            color: #5d4037;
+            margin-bottom: 15px;
+        }
+
+        .event-info .info-card p strong {
+            color: #8b4513;
+        }
+
+        .button {
+            display: inline-block;
+            background-color: #a0522d;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 20px;
+            transition: background-color 0.3s ease;
+        }
+
+        .button:hover {
+            background-color: #8b4513;
+        }
+
+        #countdown {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 30px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        #countdown div {
+            background-color: #fffaf0;
+            border: 1px solid #e0e0e0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            min-width: 90px;
+        }
+
+        #countdown span {
+            display: block;
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #a0522d;
+            margin-bottom: 5px;
+        }
+
+        #countdown div br + span {
+            font-size: 1em;
+            color: #777;
+            font-weight: normal;
+        }
+
+        .footer p {
+            font-size: 1em;
+            color: #666;
+        }
+
+        .footer .thanks {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6em;
+            color: #a0522d;
+            margin-top: 30px;
+        }
+
+        .footer .signature {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1em;
+            color: #555;
+            margin-top: 20px;
+        }
+
+        .footer .signature-names {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8em;
+            color: #8b4513;
+            margin-top: 5px;
+        }
+        
+        .watermark {
+            position: fixed;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8em;
+            color: #ccc;
+            z-index: 5;
+        }
+
+        /* ========================================================= */
+        /* Media Queries untuk Layar Ponsel (< 600px) */
+        /* ========================================================= */
+        @media (max-width: 600px) {
+            body {
+                background-size: auto 100%; /* Menyesuaikan gambar latar belakang */
+                background-position: center top;
+            }
+
+            .container {
+                padding: 20px;
+                margin: 15px auto;
+            }
+
+            .container::before,
+            .container::after {
+                width: 120px; /* Ukuran ornamen lebih kecil untuk ponsel */
+                height: 120px;
+            }
+
+            .container::before {
+                top: -30px;
+                left: -30px;
+            }
+
+            .container::after {
+                bottom: -30px;
+                right: -30px;
+            }
+
+            .header h1 {
+                font-size: 2.2em; /* Ukuran font lebih kecil agar tidak terlalu besar di ponsel */
+            }
+
+            .header .greeting,
+            .header .date-header {
+                font-size: 1.2em;
+            }
+            
+            .section h2 {
+                font-size: 1.8em;
+            }
+
+            .section p, .event-info .info-card p, .footer p {
+                font-size: 1em;
+            }
+
+            .details .names h3 {
+                font-size: 2em;
+            }
+
+            .details .names span {
+                font-size: 1.5em;
+            }
+
+            #countdown {
+                gap: 10px; /* Jarak antar elemen countdown lebih kecil */
+            }
+
+            #countdown div {
+                min-width: 65px;
+                padding: 10px;
+            }
+
+            #countdown span {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <audio id="bg-music" loop>
+      <source src="https://www.bensound.com/bensound-music/bensound-yesterday.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="header">
+            <p class="greeting">The Wedding Of</p>
+            <h1>A. Fiki Ardiansyah & Tia Septiana</h1>
+            <p class="date-header">08 November 2025</p>
+        </div>
+
+        <div class="section details">
+            <h2>Dengan Hormat, Kami Mengundang Anda</h2>
+            <p>Dengan memohon rahmat dan ridho Allah SWT, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir dalam acara pernikahan putra-putri kami:</p>
+            <div class="names">
+                <h3>A. Fiki Ardiansyah</h3>
+                <p>Putra Ke-2 dari Bapak [Nurmahadi] & Ibu [Mulyanah]</p>
+                <span>&</span>
+                <h3>Tia Septiana</h3>
+                <p>Putri Ke-5 dari Bapak [Amir] & Ibu [Umdah]</p>
+            </div>
+        </div>
+
+        <div class="section event-info">
+            <h2>Waktu & Tempat Acara</h2>
+            <div class="info-card">
+                <h3>AKAD & RESEPSI</h3>
+                <p><strong>Hari, Tanggal:</strong> Jumat, 08 November 2025</p>
+                <p><strong>Pukul:</strong> 09:00 WIB s/d Selesai</p>
+                <p><strong>Bertempat:</strong> Kediaman Mempelai Wanita</p>
+                <p><strong>Lokasi:</strong> Kp. Iwul RT 01/02, Desa Tobat, Balaraja</p>
+                <a href="https://maps.app.goo.gl/1P3PSXUJNjzaZHd56" target="_blank" class="button">Lihat Lokasi di Google Maps</a>
+            </div>
+        </div>
+ 
+        <div class="section countdown-section">
+            <h2>Menuju Hari Bahagia</h2>
+            <div id="countdown">
+                <div><span class="days"></span><br>Hari</div>
+                <div><span class="hours"></span><br>Jam</div>
+                <div><span class="minutes"></span><br>Menit</div>
+                <div><span class="seconds"></span><br>Detik</div>
+            </div>
+        </div>
+
+        <div class="section footer">
+            <p>Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir untuk memberikan do'a restu. Atas kehadiran dan do'a restunya, kami ucapkan terima kasih.</p>
+            <p class="thanks">Wassalamu'alaikum Warahmatullahi Wabarakatuh</p>
+            <p class="signature">Kami yang berbahagia,</p>
+            <p class="signature-names">Keluarga Besar A. Fiki Ardiansyah & Tia Septiana</p>
+        </div>
+    </div>
+    
+    <div class="watermark">© Ryz Visual Studio</div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const weddingDate = new Date("November 8, 2025 09:00:00").getTime();
+
+            const x = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = weddingDate - now;
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.querySelector(".days").innerHTML = days;
+                document.querySelector(".hours").innerHTML = hours;
+                document.querySelector(".minutes").innerHTML = minutes;
+                document.querySelector(".seconds").innerHTML = seconds;
+
+                if (distance < 0) {
+                    clearInterval(x);
+                    document.getElementById("countdown").innerHTML = "ACARA SEDANG BERLANGSUNG!";
+                }
+            }, 1000);
+
+            const audio = document.getElementById('bg-music');
+            
+            audio.play().catch(error => {
+                console.log("Autoplay failed:", error);
+                document.body.addEventListener('click', function() {
+                    if (audio.paused) {
+                        audio.play();
+                    }
+                }, { once: true });
+            });
+        });
+    </script>
+</body>
+</html>
